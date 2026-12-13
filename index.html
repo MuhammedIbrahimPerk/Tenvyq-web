@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="purple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TenvyQ — Programlamayı oyun gibi öğren</title>
+<script>try{var __t=localStorage.getItem("tenvyq_theme");if(["purple","mono"].indexOf(__t)>-1)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<meta name="description" content="TenvyQ ile C++, C#, Python, JavaScript, Java, PHP, HTML ve CSS öğren. Kodu kendin yaz, anında dene, kaldığın yerden devam et.">
+<meta name="theme-color" content="#0B0720">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TenvyQ">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="TenvyQ — Programlamayı oyun gibi öğren">
+<meta property="og:description" content="8 dil, kısa dersler, kodu kendin yaz. Tarayıcıda hemen dene.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TenvyQ">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TenvyQ","applicationCategory":"EducationalApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS","inLanguage":["tr","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0720'/%3E%3Cpath d='M22 20 10 32l12 12M42 20l12 12-12 12' fill='none' stroke='%239D71E8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23F2E9FF'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-view="home">
+<a class="skip" href="#app" data-i18n="skip">İçeriğe geç</a>
+<div class="ambient" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#/" data-i18n-attr="aria-label:nav.home" aria-label="TenvyQ ana sayfa">
+      <span>TenvyQ</span>
+    </a>
+    <nav class="menu" data-i18n-attr="aria-label:nav.menu" aria-label="Menü">
+      <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg><span data-i18n="menu.home">Ana sayfa</span></a>
+      <a href="#/test" data-nav="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 8-4v6h2V7zM6 12.5v4c0 1.4 2.7 3 6 3s6-1.600 6-3v-4l-6 3z"/></svg><span data-i18n="menu.learn">Öğren</span></a>
+      <a href="#/indir" data-nav="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6L17 12l-5 5-5-5 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg><span data-i18n="menu.download">İndir</span></a>
+      <a href="#/geri-bildirim" data-nav="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 1-2zm3 5v2h10V9zm0 4v2h7v-2z"/></svg><span data-i18n="menu.feedback">Geri bildirim</span></a>
+    <span class="ext soonitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span><em class="tag" data-i18n="dl.soon">Yakında</em></span>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <a class="brand" href="#/" data-i18n-attr="aria-label:nav.home" aria-label="TenvyQ ana sayfa"><span>TenvyQ</span></a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.900 14.300l5.400 5.400 1.400-1.400-5.400-5.400A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+      <input id="search" type="search" autocomplete="off" data-i18n-attr="placeholder:search.ph;aria-label:search.ph" placeholder="Dil ara…" aria-label="Dil ara…">
+    </label>
+    <span class="hi" data-i18n="top.hi">Hoş geldin</span>
+    <div class="tools">
+      <div class="themes" role="group" data-i18n-attr="aria-label:theme.label" aria-label="Tema">
+        <button type="button" class="sw" data-theme="purple" style="--c1:#0B0720;--c2:#6A2FC8;--c3:#D1B8FF" data-i18n-attr="aria-label:theme.purple;title:theme.purple" aria-label="Mor" title="Mor" aria-pressed="true"></button>
+        <button type="button" class="sw" data-theme="mono" style="--c1:#0B0B0B;--c2:#6B6B6B;--c3:#FFFFFF" data-i18n-attr="aria-label:theme.mono;title:theme.mono" aria-label="Siyah" title="Siyah" aria-pressed="false"></button>
+      </div>
+      <div class="langsw" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Dil">
+        <button type="button" class="lb" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+        <button type="button" class="lb" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.600 16.600 4 12l4.600-4.600L10 8.800 6.800 12l3.200 3.200zm6.800 0L14 15.200l3.200-3.200L14 8.800l1.400-1.400L20 12z"/></svg></span>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p class="wrap" data-i18n="noscript">TenvyQ'nun tarayıcı sürümü JavaScript gerektirir. Lütfen JavaScript'i etkinleştir.</p></noscript>
+
+    <!-- ANA SAYFA -->
+    <section class="view" id="view-home">
+      <div class="hero card">
+        <div class="heroText">
+          <p class="eyebrow" data-i18n="home.eyebrow">8 dil · 150 ders · hesap yok</p>
+          <h1 data-i18n-html="home.h1">Programlamayı <em>oyun gibi</em> öğren.</h1>
+          <p class="lead" data-i18n="home.lead">x</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#/test"><span data-i18n="home.try">Ücretsiz dene</span></a>
+            <span class="btn btn-ghost soonbtn" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6L17 12l-5 5-5-5 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg><span data-i18n="home.download">İndir</span><em class="tag" data-i18n="dl.soon">Yakında</em></span>
+          </div>
+          <div id="resumeHome"></div>
+          <ul class="stats">
+            <li><b>8</b><span data-i18n="home.stat1">dil</span></li>
+            <li><b>150</b><span data-i18n="home.stat2">ders / dil</span></li>
+            <li class="privacy"><b data-i18n="home.priv1">Bilgin sende kalır,</b><span data-i18n="home.priv2">sunucuya gönderilmez.</span></li>
+          </ul>
+        </div>
+        <div class="heroArt" aria-hidden="true">
+          <div class="mock">
+            <div class="mockbar"><i></i><i></i><i></i><span>main.py</span></div>
+            <pre><span class="c">print(</span><span class="s">"Hello world!"</span><span class="c">)</span>
+<span class="d">name = "Ada"</span>
+<span class="d">print("Hello, " + name)</span></pre>
+            <div class="mockout"><b>&gt;</b> Hello world!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sech"><h2 data-i18n="home.popular">Popüler diller</h2><a class="seeall" href="#/test" data-i18n="home.seeall">Tümü</a></div>
+      <div class="pops" id="popList"></div>
+
+      <div class="sech"><h2 data-i18n="home.upcoming">Yakında</h2></div>
+      <div class="ups">
+        <div class="up"><span class="upi"><svg viewBox="0 0 24 24"><path d="M3 5.5 11 4.4v7H3zm9-1.2L21 3v8.4h-9zM3 12.6h8v7l-8-1.1zm9 0h9V21l-9-1.3z"/></svg></span><div><b>Windows</b><small data-i18n="plat.windows">x</small><em data-i18n="up.free">Ücretsiz</em></div></div>
+        <div class="up"><span class="upi"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 17.500a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM7.500 5v11h9V5z"/></svg></span><div><b>Android</b><small data-i18n="plat.android">x</small><em data-i18n="up.free">Ücretsiz</em></div></div>
+        <div class="up"><span class="upi"><svg viewBox="0 0 24 24"><path d="M16.400 12.600c0-2.400 2-3.500 2.100-3.600-1.100-1.700-2.900-1.900-3.500-1.900-1.500-.2-2.900.9-3.600.9s-1.900-.9-3.100-.8c-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.200 1.700 2.400 2.900 2.400 1.200 0 1.600-.8 3-.8s1.800.8 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.200-.9-2.200-3.900z"/></svg></span><div><b>macOS</b><small data-i18n="plat.macos">x</small><em data-i18n="up.free">Ücretsiz</em></div></div>
+      </div>
+
+      <div class="duo">
+        <div class="card prev">
+          <div class="mock mock2" aria-hidden="true">
+            <div class="mockbar"><i></i><i></i><i></i><span>main.py</span></div>
+            <pre><span class="d">print("Hello world!")</span></pre>
+          </div>
+          <h3 data-i18n="prev.t">Kendin yaz</h3>
+          <p class="muted small" data-i18n="prev.p">x</p>
+          <a class="btn btn-primary btn-sm" href="#/q/python/0/0" data-i18n="prev.go">Derse başla</a>
+        </div>
+        <div class="card nextl">
+          <h3 data-i18n="next.t">Sıradaki dersler</h3>
+          <div id="nextList"></div>
+        </div>
+      </div>
+
+      <div class="feats">
+        <article class="card feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 8-4v6h2V7zM6 12.5v4c0 1.4 2.7 3 6 3s6-1.600 6-3v-4l-6 3z"/></svg></span><h3 data-i18n="feat.1t">Kendin yaz</h3><p data-i18n="feat.1">x</p></article>
+        <article class="card feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg></span><h3 data-i18n="feat.2t">Ders yolu</h3><p data-i18n="feat.2">x</p></article>
+        <article class="card feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9.500 8 11 4.600-1.500 8-6 8-11V5zm-1 14-4-4 1.400-1.400L11 13.200l4.600-4.600L17 10z"/></svg></span><h3 data-i18n="feat.3t">Hesap yok</h3><p data-i18n="feat.3">x</p></article>
+        <article class="card feat"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.600 16.600 4 12l4.600-4.600L10 8.800 6.800 12l3.200 3.200zm6.800 0L14 15.200l3.200-3.200L14 8.800l1.400-1.400L20 12z"/></svg></span><h3 data-i18n="feat.4t">8 dil</h3><p data-i18n="feat.4">x</p></article>
+      </div>
+
+      <section class="shots" id="shots" aria-labelledby="shotsT">
+        <h2 id="shotsT" data-i18n="shots.title">Uygulama içinden</h2>
+        <div class="card soonbox"><b data-i18n="dl.soon">Yakında</b><p class="muted" data-i18n="shots.soon">x</p></div>
+      </section>
+    </section>
+
+    <!-- İNDİRME SAYFASI (şimdilik "Yakında") -->
+    <section class="view" id="view-download" hidden>
+      <div class="wrap">
+        <h2 class="title" data-i18n="dl.title">İndir: TenvyQ</h2>
+        <p class="muted" data-i18n="dl.lead2">Yakında</p>
+        <div class="dlgrid" id="dlGrid"></div>
+      </div>
+    </section>
+
+    <!-- GERİ BİLDİRİM -->
+  <section class="view" id="view-feedback" hidden>
+    <div class="wrap narrow">
+      <a class="back" href="#/" data-i18n="back.home">← Ana sayfa</a>
+      <h2 class="title" data-i18n="fb.title">Sorun / Öneri bildir</h2>
+      <p class="muted" data-i18n="fb.lead">Bir hata mı buldun, bir fikrin mi var? Yaz; ekibimiz okuyup e-postana cevap verecek.</p>
+      <form class="card form" id="fbForm" novalidate autocomplete="off">
+        <fieldset class="seg">
+          <legend data-i18n="fb.topic">Konu</legend>
+          <label><input type="radio" name="type" value="sorun" checked><span data-i18n="fb.t1">Sorun</span></label>
+          <label><input type="radio" name="type" value="oneri"><span data-i18n="fb.t2">Öneri</span></label>
+          <label><input type="radio" name="type" value="diger"><span data-i18n="fb.t3">Diğer</span></label>
+        </fieldset>
+        <label class="fld"><span data-i18n="fb.email">E-posta adresin</span>
+          <input type="email" name="email" placeholder="ornek@mail.com" maxlength="120" autocomplete="email" required>
+        </label>
+        <label class="fld"><span data-i18n="fb.msg">Mesajın</span>
+          <textarea name="text" rows="6" maxlength="2000" data-i18n-attr="placeholder:fb.ph" placeholder="Ne oldu ya da ne olsun istersin?" required></textarea>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="muted small" data-i18n="fb.priv">🔒 Mesajın tarayıcında şifrelenir; yalnızca yetkili ekip okuyabilir. E-postan sadece sana cevap vermek için kullanılır.</p>
+        <p class="demo" id="fbDemo" data-i18n="fb.demo" hidden>Demo modu: sunucu bağlı değil, mesaj yalnızca bu tarayıcıda saklanır.</p>
+        <button class="btn btn-primary" type="submit" data-i18n="fb.send">Gönder</button>
+        <div class="msg" id="fbMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- YÖNETİCİ (menüde yok) -->
+  <section class="view" id="view-admin" hidden>
+    <div class="wrap narrow">
+      <a class="back" href="#/" data-i18n="back.home">← Ana sayfa</a>
+      <h2 class="title" data-i18n="adm.title">Gelen mesajlar</h2>
+      <form class="card form" id="admForm" autocomplete="off">
+        <label class="fld"><span data-i18n="adm.pw">Yönetici şifresi</span>
+          <input type="password" id="admPw" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit" data-i18n="adm.unlock">Kilidi Aç</button>
+        <div class="msg" id="admNote" role="status"></div>
+      </form>
+      <div id="admBox" hidden>
+        <div class="row"><strong id="admCount"></strong><button class="btn btn-ghost btn-sm" id="admLock" type="button" data-i18n="adm.lock">Kilitle</button></div>
+        <div id="admList" class="fblist"></div>
+      </div>
+    </div>
+  </section>
+
+  
+    <!-- DİL SEÇ -->
+    <section class="view" id="view-test" hidden>
+      <div class="wrap">
+        <div class="banner">
+          <div><p class="bsmall" data-i18n="test.eyebrow">Tarayıcıda dene</p><h2 data-i18n="test.title">Bir dil seç</h2><p data-i18n="test.sub">x</p></div>
+        </div>
+        <div id="resumeTest"></div>
+        <div class="total card">
+          <div class="row"><strong id="totalText">0 / 40 Ders</strong>
+            <button class="btn btn-ghost btn-sm" id="resetBtn" type="button" data-i18n="test.reset">İlerlemeyi Sıfırla</button></div>
+          <div class="bar"><i id="totalBar"></i></div>
+        </div>
+        <div class="grid" id="langGrid"></div>
+      </div>
+    </section>
+
+    <!-- DERS YOLU -->
+    <section class="view" id="view-lessons" hidden>
+      <div class="wrap">
+        <div class="banner">
+          <div>
+            <a class="bk" href="#/test" data-i18n="back.langs">← Diller</a>
+            <p class="bsmall" id="unitName"></p>
+            <h2 id="langTitle"></h2>
+          </div>
+        </div>
+        <div class="bar big"><i id="langBar"></i></div>
+        <p class="muted" id="langProgText"></p>
+        <div class="pathwrap">
+          <div class="path" id="lessonList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SORU -->
+    <section class="view" id="view-q" hidden>
+      <div class="wrap narrow">
+        <a class="back" id="qBack" href="#/test" data-i18n="back.lessons">← Dersler</a>
+        <div class="qhead">
+          <span class="chip" id="qLang"></span>
+          <span class="chip alt" id="qStep"></span>
+        </div>
+        <h2 class="title" id="qTitle"></h2>
+        <div class="bar"><i id="qBar"></i></div>
+        <div class="card theory" id="qTheory"></div>
+        <div id="qBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="rail" aria-label="TenvyQ">
+    <section class="rc" id="railProgress"></section>
+    <section class="rc" id="railQuick"></section>
+    <section class="rc railmini">
+      <h3 data-i18n="rail.dlT">Uygulamayı indir</h3>
+      <p data-i18n="dl.soon">Yakında</p>
+    </section>
+    <section class="rc railmini">
+      <h3 data-i18n="rail.fbT">Bir fikrin mi var?</h3>
+      <p data-i18n="rail.fb">x</p>
+      <a class="btn btn-ghost btn-sm" href="#/geri-bildirim" data-i18n="home.feedback">Sorun / Öneri Bildir</a>
+    </section>
+  </aside>
+</div>
+
+<footer class="foot" data-i18n="foot">© TenvyQ</footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" data-i18n-attr="aria-label:lb.label" aria-label="Ekran görüntüsü">
+  <button type="button" class="lbclose" id="lbClose" data-i18n-attr="aria-label:lb.close" aria-label="Kapat">✕</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./lessons.js"></script>
+<script src="./lessons_en.js"></script>
+<script src="./i18n.js"></script>
+<script src="./keys.js"></script>
+<script src="./feedback.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
