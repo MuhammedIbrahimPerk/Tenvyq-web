@@ -47,6 +47,19 @@
     var el = $("toast"); el.textContent = t; el.classList.add("show");
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2400);
   }
+  var MP = "mascot/";
+  var LPOSE = { python: "lang_python_snake_a", javascript: "code9_bulb_a", cpp: "lang_gear_a", csharp: "lang_puzzle_a",
+                java: "lang_java_mug_a", php: "lang_globe_a", html: "code10_window_b", css: "lang_palette_a" };
+  function mimg(name, cls) { return '<img class="' + cls + '" src="' + MP + name + '.png" alt="" width="96" height="96" decoding="async">'; }
+  function say(pose, text, good) {
+    var el = $("msg"); if (!el) return;
+    el.className = "msg qmascot" + (good ? " good" : "");
+    el.innerHTML = mimg(pose, "qm") + "<span>" + esc(text) + "</span>";
+  }
+  function railSay(pose, text) {
+    var el = $("railMascot"); if (!el) return;
+    el.innerHTML = mimg(pose, "rm") + '<div class="bubble" aria-live="polite">' + esc(text) + "</div>";
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function setBar(el, ratio) { el.style.setProperty("--p", Math.max(0, Math.min(1, ratio))); }
 
@@ -119,6 +132,7 @@
   function renderLessons(code) {
     var c = course(code); if (!c) return go("#/test");
     $("langTitle").textContent = c.name;
+    var lm = $("lessonsMascot"); if (lm) lm.src = MP + (LPOSE[code] || "scene_path_a") + ".png";
     var d = doneList(code).length;
     $("langProgText").textContent = t("les.prog", { d: d, a: c.lessons.length });
     requestAnimationFrame(function () { setBar($("langBar"), d / c.lessons.length); });
@@ -189,13 +203,12 @@
         var ok = opts[+b.dataset.i] === outOf(l);
         if (ok) {
           b.classList.add("ok");
-          $("msg").textContent = t("q.right");
-          $("msg").className = "msg good";
+          say("prog_thumbs_up_a", t("q.right"), true);
           setBar($("qBar"), 0.5);
           setTimeout(function () { go("#/q/" + code + "/" + li + "/1"); }, 900);
         } else {
           b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
-          $("msg").textContent = t("q.retry");
+          say("code10_magnifier_b", t("q.retry"), false);
         }
       });
     });
@@ -228,7 +241,7 @@
       var box = $("codeBox");
       if (passes(l, ta.value)) {
         box.classList.remove("glow"); void box.offsetWidth; box.classList.add("glow");
-        $("msg").textContent = t("q.great"); $("msg").className = "msg good";
+        say(last ? "prog_trophy_a" : "prog_confetti_a", t("q.great"), true);
         $("term").innerHTML = "<b>$</b> " + esc(l.expectedOutput);
         setBar($("qBar"), 1);
         var d = doneList(code); if (d.indexOf(li) < 0) { d.push(li); }
@@ -241,8 +254,7 @@
       } else {
         fails++;
         box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-        $("msg").textContent = t("q.notYet");
-        $("msg").className = "msg";
+        say("code10_magnifier_b", t("q.notYet"), false);
         if (fails >= 2) $("sol").hidden = false;
       }
     });
@@ -273,11 +285,13 @@
         Array.prototype.forEach.call($("railQuick").querySelectorAll(".qo"), function (x) { x.classList.remove("ok", "no"); });
         b.classList.add(ok ? "ok" : "no");
         $("railQuick").querySelector(".qmsg").textContent = t(ok ? "quick.ok" : "quick.bad");
+        railSay(ok ? "prog_thumbs_up_a" : "code10_magnifier_b", t(ok ? "quick.ok" : "quick.bad"));
       });
     });
   }
   function renderRail() {
     var tot = totalDone(), a = totalAll();
+    railSay("code10_laptop_b", t("rail.hello"));
     renderQuick();
     $("railProgress").innerHTML = "<h3>" + esc(t("rail.prog")) + '</h3><div class="tiles"><div class="tile"><small>' + esc(t("rail.done")) + "</small><b>" + tot + '</b></div><div class="tile"><small>' + esc(t("rail.left")) + "</small><b>" + (a - tot) + "</b></div></div>" +
       '<div class="bar"><i style="--p:' + (a ? tot / a : 0) + '"></i></div><p>' + esc(tot ? t("les.prog", { d: tot, a: a }) : t("rail.none")) + "</p>" + resumeCard();
