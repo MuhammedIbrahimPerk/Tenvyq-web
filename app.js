@@ -77,7 +77,7 @@
     $("dlGrid").innerHTML = PLATFORMS.map(function (p, i) {
       var url = (CONFIG.downloads || {})[p.id];
       var btn = url
-        ? '<a class="btn btn-primary btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("dl.get")) + '</a>'
+        ? '<a class="btn btn-primary btn-sm" data-dl="' + p.id + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("dl.get")) + '</a>'
         : '<span class="btn btn-ghost btn-sm" aria-disabled="true">' + esc(t("dl.soon")) + '</span>';
       return '<div class="card dl' + (p.id === mine ? " mine" : "") + '" style="--i:' + i + '">' +
         (p.id === mine ? '<span class="chip">' + esc(t("dl.mine")) + '</span>' : "") +
@@ -177,6 +177,7 @@
   }
 
   function renderQ(code, li, qi) {
+    if (window.TQStats) window.TQStats.trackOnce("lesson_open", code);
     var c = course(code), l = c && c.lessons[li];
     if (!l) return go("#/test");
     qi = qi === 1 ? 1 : 0;
@@ -244,7 +245,7 @@
         say(last ? "prog_trophy_a" : "prog_confetti_a", t("q.great"), true);
         $("term").innerHTML = "<b>$</b> " + esc(l.expectedOutput);
         setBar($("qBar"), 1);
-        var d = doneList(code); if (d.indexOf(li) < 0) { d.push(li); }
+        var d = doneList(code); if (d.indexOf(li) < 0) { d.push(li); if (window.TQStats) window.TQStats.track("lesson_done", code); }
         state.last = { lang: code, lesson: Math.min(li + 1, c.lessons.length - 1), q: 0 }; save();
         var row = $("nextRow"); row.hidden = false;
         row.innerHTML = last

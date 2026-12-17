@@ -3,10 +3,11 @@
   "use strict";
   /* ====== AYARLAR (Supabase -> Project Settings -> API) ====== */
   var FB = {
-    supabaseUrl: "",   // örn. "https://abcdxyz.supabase.co"
-    anonKey: "",       // "anon public" anahtarı (herkese açık olabilir, güvenlik şifrelemeden gelir)
+    supabaseUrl: "https://jsparvzgrgowmijxbwjx.supabase.co",
+    anonKey: "sb_publishable_rnp4KE1mvp-FFN5KpXOjFA_XJ6RvIAW",
     table: "messages"
   };
+  window.TQ_SUPA = FB;   // istatistik (stats.js) aynı Supabase ayarını kullanır
   var K = window.SYNTAXA_KEYS;
   var TQ = window.TQ, T = function (k, v) { return TQ ? TQ.t(k, v) : k; };
   var DEMO = "syntaxa_fb_demo", SENT = "syntaxa_fb_last", READ = "syntaxa_fb_read";
@@ -17,6 +18,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function auth(k) { return /^eyJ/.test(k) ? { Authorization: "Bearer " + k } : {}; }  // yeni sb_publishable anahtarı JWT değildir
   var live = function () { return !!(FB.supabaseUrl && FB.anonKey); };
 
   /* ----- şifreleme: AES-GCM (mesaj) + RSA-OAEP (AES anahtarı) ----- */
@@ -48,7 +50,7 @@
     if (!live()) { var a = lsGet(DEMO, []); a.push({ id: Date.now(), created_at: new Date().toISOString(), payload: payload }); lsSet(DEMO, a); return; }
     var r = await fetch(FB.supabaseUrl + "/rest/v1/" + FB.table, {
       method: "POST",
-      headers: { apikey: FB.anonKey, Authorization: "Bearer " + FB.anonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { apikey: FB.anonKey, ...auth(FB.anonKey), "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ payload: payload })
     });
     if (!r.ok) throw new Error("http " + r.status);
@@ -56,7 +58,7 @@
   async function fetchAll() {
     if (!live()) return lsGet(DEMO, []).slice().reverse();
     var r = await fetch(FB.supabaseUrl + "/rest/v1/" + FB.table + "?select=id,created_at,payload&order=created_at.desc&limit=200", {
-      headers: { apikey: FB.anonKey, Authorization: "Bearer " + FB.anonKey }
+      headers: { apikey: FB.anonKey, ...auth(FB.anonKey) }
     });
     if (!r.ok) throw new Error("http " + r.status);
     return r.json();
@@ -79,7 +81,7 @@
       try {
         var payload = await encryptMsg({ type: type, email: email, text: text.slice(0, 2000), ua: navigator.language, lang: TQ ? TQ.lang() : "tr", ts: Date.now() });
         await store(payload);
-        lsSet(SENT, Date.now()); f.reset();
+        lsSet(SENT, Date.now()); f.reset(); if (window.TQStats) window.TQStats.track("feedback");
         say(T("fb.ok"), true);
       } catch (err) { say(T("fb.fail"), false); }
       btn.disabled = false;
@@ -99,6 +101,7 @@
           try { var m = await decryptMsg(priv, rows[i].payload); m.id = rows[i].id; m.at = rows[i].created_at; items.push(m); } catch (x) {}
         }
         $("admPw").value = ""; form.hidden = true; $("admBox").hidden = false;
+        if (window.TQStats) window.TQStats.renderAdmin($("admStats"));
         $("admCount").textContent = T("adm.count", { n: items.length }) + (live() ? "" : T("adm.demo"));
         out.innerHTML = items.length ? items.map(function (m) {
           var label = T({ sorun: "fb.t1", oneri: "fb.t2" }[m.type] || "fb.t3");
@@ -121,7 +124,7 @@
       }
       btn.disabled = false;
     });
-    $("admLock").addEventListener("click", function () { out.innerHTML = ""; $("admBox").hidden = true; form.hidden = false; note.textContent = ""; });
+    $("admLock").addEventListener("click", function () { out.innerHTML = ""; $("admStats").innerHTML = ""; $("admBox").hidden = true; form.hidden = false; note.textContent = ""; });
   }
   window.SyntaxaFB = { initForm: initForm, initAdmin: initAdmin };
 })();

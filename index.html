@@ -2,11 +2,17 @@
 <html lang="tr" data-theme="purple">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TenvyQ — Programlamayı oyun gibi öğren</title>
 <script>try{var __t=localStorage.getItem("tenvyq_theme");if(["purple","mono"].indexOf(__t)>-1)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta name="description" content="TenvyQ ile C++, C#, Python, JavaScript, Java, PHP, HTML ve CSS öğren. Kodu kendin yaz, anında dene, kaldığın yerden devam et.">
 <meta name="theme-color" content="#0B0720">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TenvyQ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TenvyQ">
 <meta property="og:locale" content="tr_TR">
@@ -179,6 +185,7 @@
         <div class="msg" id="admNote" role="status"></div>
       </form>
       <div id="admBox" hidden>
+        <div id="admStats"></div>
         <div class="row"><strong id="admCount"></strong><button class="btn btn-ghost btn-sm" id="admLock" type="button" data-i18n="adm.lock">Kilitle</button></div>
         <div id="admList" class="fblist"></div>
       </div>
@@ -266,6 +273,9 @@
 <script src="./i18n.js"></script>
 <script src="./keys.js"></script>
 <script src="./feedback.js"></script>
+<script src="./stats.js"></script>
+<div class="installbar" id="installBar" hidden><span id="installTxt"></span><button type="button" class="btn" id="installBtn"></button><button type="button" class="x" id="installX" aria-label="✕">✕</button></div>
 <script src="./app.js"></script>
+<script src="./pwa.js"></script>
 </body>
 </html>
