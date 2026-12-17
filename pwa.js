@@ -26,3 +26,16 @@
   x.onclick = function () { bar.hidden = true; try { localStorage.setItem("tenvyq_pwa_x", "1"); } catch (e) {} };
   window.addEventListener("appinstalled", function () { bar.hidden = true; });
 })();
+
+/* Sağ panel viewport'tan uzunsa: sayfayla birlikte kayar, alt ucu görününce sabitlenir (hiçbir kart kesik kalmaz) */
+(function () {
+  var rail = document.querySelector(".rail"); if (!rail) return;
+  function fit() {
+    var over = rail.offsetHeight - window.innerHeight;
+    var sh=document.querySelector(".shell"); if (sh) sh.style.setProperty("--railW", rail.offsetWidth + "px");
+    rail.style.setProperty("--railTop", (over > 0 ? -over - 8 : 0) + "px");
+  }
+  window.addEventListener("resize", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(rail);
+  window.addEventListener("load", fit); fit();
+})();
