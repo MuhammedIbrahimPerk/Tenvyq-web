@@ -4,6 +4,7 @@
   "use strict";
   var DEMO = "tenvyq_stats_demo", VID = "tenvyq_vid";
   var S = function () { return window.TQ_SUPA || {}; };
+  function auth(k) { return /^eyJ/.test(k) ? { Authorization: "Bearer " + k } : {}; }  // yeni sb_publishable anahtarı JWT değildir
   var live = function () { return !!(S().supabaseUrl && S().anonKey); };
   function ls(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -25,7 +26,7 @@
     try {
       fetch(S().supabaseUrl + "/rest/v1/events", {
         method: "POST", keepalive: true,
-        headers: { apikey: S().anonKey, Authorization: "Bearer " + S().anonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+        headers: { apikey: S().anonKey, ...auth(S().anonKey), "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify(ev)
       }).catch(function () {});
     } catch (e) {}
@@ -39,7 +40,7 @@
   async function getStats() {
     if (live()) {
       var r = await fetch(S().supabaseUrl + "/rest/v1/rpc/stats", {
-        method: "POST", headers: { apikey: S().anonKey, Authorization: "Bearer " + S().anonKey, "Content-Type": "application/json" }, body: "{}"
+        method: "POST", headers: { apikey: S().anonKey, ...auth(S().anonKey), "Content-Type": "application/json" }, body: "{}"
       });
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();

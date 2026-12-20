@@ -471,3 +471,13 @@ button,a,.qo,.pop{-webkit-tap-highlight-color:transparent;touch-action:manipulat
 }
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Resmî logo (T simgesi + TenvyQ yazısı) ===== */
+.brand img.bi{border-radius:0;width:44px;height:44px;flex:none}
+.brand span{display:flex;align-items:center}
+.brand img.bw{height:26px;width:auto;display:block}
+.topbar .brand img.bi{width:34px;height:34px}
+.topbar .brand img.bw{height:22px}
+.stats{flex-wrap:wrap;justify-content:center}
+.stats .privacy{flex:1 1 100%;text-align:center}
+.stats .privacy b{white-space:normal;line-height:1.4}
