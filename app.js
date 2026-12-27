@@ -145,14 +145,14 @@
     $("langProgText").textContent = t("les.prog", { d: d, a: c.lessons.length });
     requestAnimationFrame(function () { setBar($("langBar"), d / c.lessons.length); });
     $("unitName").textContent = t("les.unit", { name: c.name });
-    var n = c.lessons.length, H = 128, dl = doneList(code), cur = 0;
+    var n = c.lessons.length, H = 150, dl = doneList(code), cur = 0;
     while (cur < n && dl.indexOf(cur) >= 0) cur++;
     var pts = c.lessons.map(function (l, i) { return [50 + Math.round(24 * Math.sin(i * 1.15)), H * i + 56]; });
     var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
     var box = $("lessonList"); box.style.height = (n * H) + "px";
     box.innerHTML = '<svg viewBox="0 0 100 ' + (n * H) + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + line + '"/></svg>' +
       c.lessons.map(function (l, i) {
-        var ulab = (l.unit && (i === 0 || c.lessons[i - 1].unit !== l.unit)) ? '<div class="ulab' + (i === cur ? ' ulabL' : '') + '" style="' + (i === cur ? 'top:' + (H * i + 24) + 'px;right:calc(' + (100 - pts[i][0]) + '% + 52px)' : 'top:' + (H * i - 34) + 'px') + '">' + esc(unitOf(l)) + "</div>" : "";
+        var ulab = (l.unit && (i === 0 || c.lessons[i - 1].unit !== l.unit)) ? '<div class="ulab' + (i === cur ? ' ulabL' : '') + '" style="' + (i === cur ? 'top:' + (H * i + 24) + 'px;right:calc(' + (100 - pts[i][0]) + '% + 52px)' : 'top:' + (H * i - 30) + 'px') + '">' + esc(unitOf(l)) + "</div>" : "";
         var done = dl.indexOf(i) >= 0, state = done ? "done" : i === cur ? "cur" : "lock";
         var inner = state === "done" ? "✓" : state === "lock" ? '<svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>' : i + 1;
         return ulab + '<a class="node ' + state + '" style="left:' + pts[i][0] + "%;top:" + (H * i) + 'px;--i:' + i + '" href="#/q/' + code + "/" + i + '/0" data-lock="' + (state === "lock" ? 1 : 0) + '">' +

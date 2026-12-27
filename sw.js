@@ -1,5 +1,5 @@
 // TenvyQ service worker: ilk açılıştan sonra çevrimdışı çalışır.
-const V = "tenvyq-v8";
+const V = "tenvyq-v9";
 const CORE = ["./", "./index.html", "./style.css", "./app.js", "./i18n.js", "./lessons.js", "./lessons_en.js", "./units_en.js", "./keys.js", "./feedback.js", "./stats.js", "./ads.js", "./support.js", "./pwa.js", "./manifest.webmanifest", "./icons/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
