@@ -23,7 +23,12 @@
   var EN = window.TENVYQ_LESSONS_EN || {};
   /* ders metni: İngilizce seçiliyse çeviri, yoksa Türkçe orijinal */
   var OUT = window.TENVYQ_OUT_EN || {};
-  function outOf(l) { return (TQ.lang() === "en" && OUT[l.id]) || l.expectedOutput; }
+  function outOf(l) {
+    if (l.quizAnswer) return TQ.lang() === "tr" ? (l.quizAnswerTr || l.quizAnswer) : l.quizAnswer;
+    return (TQ.lang() === "en" && OUT[l.id]) || l.expectedOutput;
+  }
+  var UEN = window.TENVYQ_UNITS_EN || {};
+  function unitOf(l) { return TQ.lang() === "en" ? (UEN[l.unit] || l.unit) : l.unit; }
   function LT(l) { var e = TQ.lang() === "en" && EN[l.id]; return e ? { title: e.title, theory: e.theory, hint: e.hint } : { title: l.title, theory: l.theory, hint: l.hint }; }
   var KEY = "syntaxa_web_v1";
   var $ = function (id) { return document.getElementById(id); };
@@ -104,7 +109,10 @@
       return '<a class="pop c' + (i + 1) + '" href="#/l/' + code + '"><img src="./diller/' + code + '.png" alt="" loading="lazy"><b>' + esc(c.name) + "</b><small>" + esc(t("lang.card", { d: d, a: c.lessons.length })) + '</small><div class="bar"><i style="--p:' + (d / c.lessons.length) + '"></i></div></a>';
     }).join("");
     var py = course("python"), dn = doneList("python"), nxt = -1;
+    var first = 0; if (py) { while (first < py.lessons.length && dn.indexOf(first) >= 0) first++; }
+    var from = Math.max(0, first - 1), to = Math.min(py ? py.lessons.length : 0, from + 5);
     $("nextList").innerHTML = py ? py.lessons.map(function (l, i) {
+      if (i < from || i >= to) { if (dn.indexOf(i) < 0 && nxt < 0) nxt = i; return ""; }
       var done = dn.indexOf(i) >= 0; if (!done && nxt < 0) nxt = i;
       var cls = done ? "done" : (i === nxt ? "" : "lock");
       var ic = done ? '<path d="M9 16.200 4.800 12l-1.400 1.400L9 19 21 7l-1.400-1.400z"/>' : (cls === "lock" ? '<path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/>' : '<path d="M8 5v14l11-7z"/>');
@@ -144,11 +152,13 @@
     var box = $("lessonList"); box.style.height = (n * H) + "px";
     box.innerHTML = '<svg viewBox="0 0 100 ' + (n * H) + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + line + '"/></svg>' +
       c.lessons.map(function (l, i) {
+        var ulab = (l.unit && (i === 0 || c.lessons[i - 1].unit !== l.unit)) ? '<div class="ulab' + (i === cur ? ' ulabL' : '') + '" style="' + (i === cur ? 'top:' + (H * i + 24) + 'px;right:calc(' + (100 - pts[i][0]) + '% + 52px)' : 'top:' + (H * i - 34) + 'px') + '">' + esc(unitOf(l)) + "</div>" : "";
         var done = dl.indexOf(i) >= 0, state = done ? "done" : i === cur ? "cur" : "lock";
         var inner = state === "done" ? "✓" : state === "lock" ? '<svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>' : i + 1;
-        return '<a class="node ' + state + '" style="left:' + pts[i][0] + "%;top:" + (H * i) + 'px;--i:' + i + '" href="#/q/' + code + "/" + i + '/0" data-lock="' + (state === "lock" ? 1 : 0) + '">' +
+        return ulab + '<a class="node ' + state + '" style="left:' + pts[i][0] + "%;top:" + (H * i) + 'px;--i:' + i + '" href="#/q/' + code + "/" + i + '/0" data-lock="' + (state === "lock" ? 1 : 0) + '">' +
           '<span class="dot">' + inner + "</span><em>" + esc(LT(l).title) + "</em>" + (state === "cur" ? "<b>" + esc(t("les.start")) + "</b>" : "") + "</a>";
       }).join("");
+    if (cur > 4) setTimeout(function () { var cn = box.querySelector(".node.cur"); if (cn && cn.scrollIntoView) cn.scrollIntoView({ block: "center" }); }, 80);
     Array.prototype.forEach.call(box.querySelectorAll(".node"), function (el) {
       el.addEventListener("click", function (ev) { if (el.getAttribute("data-lock") === "1") { ev.preventDefault(); toast(t("les.locked")); } });
     });
@@ -158,6 +168,13 @@
   function options(c, li) {
     var right = outOf(c.lessons[li]);
     var wrong = [];
+    var ql = c.lessons[li];
+    if (ql.quizWrong) {
+      var qw = (TQ.lang() === "tr" && ql.quizWrongTr) ? ql.quizWrongTr : ql.quizWrong;
+      wrong = qw.filter(function (x, i) { return x !== right && qw.indexOf(x) === i; }).slice(0, 3);
+      var all0 = wrong.concat([right]), sh0 = (li * 2 + 1) % all0.length;
+      return all0.slice(sh0).concat(all0.slice(0, sh0));
+    }
     for (var k = 1; k < c.lessons.length && wrong.length < 3; k++) {
       var o = outOf(c.lessons[(li + k) % c.lessons.length]);
       if (o !== right && wrong.indexOf(o) < 0) wrong.push(o);
