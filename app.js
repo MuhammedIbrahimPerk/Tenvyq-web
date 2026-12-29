@@ -48,6 +48,19 @@
   function totalDone() { return COURSES.reduce(function (n, c) { return n + doneList(c.code).length; }, 0); }
   function totalAll() { return COURSES.reduce(function (n, c) { return n + c.lessons.length; }, 0); }
 
+  /* ====== XP · seri · günlük görev (yalnızca bu cihazda) ====== */
+  var XP_PER = 10, XP_LEVEL = 150;
+  function dayKey(d) { d = d || new Date(); var m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (x < 10 ? "0" : "") + x; }
+  function markDay() { var k = dayKey(); state.days = state.days || {}; var o = state.days[k] || (state.days[k] = { n: 0 }); o.n++; save(); }
+  function todayN() { return (state.days && state.days[dayKey()] && state.days[dayKey()].n) || 0; }
+  function streak() {
+    var days = state.days || {}, n = 0, d = new Date();
+    if (!days[dayKey(d)]) d.setDate(d.getDate() - 1);          // bugün henüz ders yoksa dünden say
+    while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function pct(v, m) { return Math.max(0, Math.min(1, m ? v / m : 0)); }
+
   function toast(t) {
     var el = $("toast"); el.textContent = t; el.classList.add("show");
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2400);
@@ -128,13 +141,21 @@
     var q = ($("search") && $("search").value || "").trim().toLowerCase();
     var list = COURSES.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) >= 0 || c.code.indexOf(q) >= 0; });
     if (!list.length) { $("langGrid").innerHTML = '<p class="muted">' + esc(t("search.none")) + "</p>"; return; }
-    $("langGrid").innerHTML = list.map(function (c, i) {
-      var d = doneList(c.code).length;
+    var GR = [{ k: "web", codes: ["html", "css", "javascript", "php"] }, { k: "prog", codes: ["python", "java", "csharp", "cpp"] }], n = 0, out = "";
+    function card(c, i) {
+      var d = doneList(c.code).length, all = c.lessons.length, lab = d >= all ? t("lang.fin") : (d ? t("lang.cont") : t("lang.go"));
       return '<a class="card lang" style="--i:' + i + '" href="#/l/' + c.code + '">' +
         '<div class="badge"><img src="./diller/' + c.code + '.png" alt="' + esc(c.name) + '" loading="lazy"></div>' +
-        "<h3>" + esc(c.name) + "</h3><small>" + esc(t("lang.card", { d: d, a: c.lessons.length })) + '</small><span class="soon">' + esc(t("lang.all")) + "</span>" +
-        '<div class="bar"><i style="--p:' + (c.lessons.length ? d / c.lessons.length : 0) + '"></i></div></a>';
-    }).join("");
+        '<div class="lt"><h3>' + esc(c.name) + "</h3><small>" + esc(t("lang.card", { d: d, a: all })) + '</small><div class="bar"><i style="--p:' + (all ? d / all : 0) + '"></i></div></div><span class="go">' + esc(lab) + "</span></a>";
+    }
+    GR.forEach(function (g) {
+      var items = g.codes.map(function (k) { return list.filter(function (c) { return c.code === k; })[0]; }).filter(Boolean);
+      if (!items.length) return;
+      out += '<div class="grp"><h3>' + esc(t("grp." + g.k)) + "</h3><p>" + esc(t("grp." + g.k + "d")) + '</p></div><div class="lgrid">' + items.map(function (c) { return card(c, n++); }).join("") + "</div>";
+    });
+    var rest = list.filter(function (c) { return !GR.some(function (g) { return g.codes.indexOf(c.code) >= 0; }); });
+    if (rest.length) out += '<div class="lgrid">' + rest.map(function (c) { return card(c, n++); }).join("") + "</div>";
+    $("langGrid").innerHTML = out;
   }
 
   function renderLessons(code) {
@@ -265,7 +286,7 @@
         say(last ? "prog_trophy_a" : "prog_confetti_a", t("q.great"), true);
         $("term").innerHTML = "<b>$</b> " + esc(l.expectedOutput);
         setBar($("qBar"), 1);
-        var d = doneList(code); if (d.indexOf(li) < 0) { d.push(li); if (window.TQStats) window.TQStats.track("lesson_done", code); }
+        var d = doneList(code); if (d.indexOf(li) < 0) { d.push(li); markDay(); if (window.TQStats) window.TQStats.track("lesson_done", code); }
         state.last = { lang: code, lesson: Math.min(li + 1, c.lessons.length - 1), q: 0 }; save();
         var row = $("nextRow"); row.hidden = false;
         row.innerHTML = last
@@ -311,9 +332,17 @@
     });
   }
   function renderRail() {
-    var tot = totalDone(), a = totalAll();
-    railSay("code10_laptop_b", t("rail.hello"));
+    var tot = totalDone(), a = totalAll(), xp = tot * XP_PER, lv = Math.floor(xp / XP_LEVEL) + 1, into = xp % XP_LEVEL;
+    var tn = todayN(), txp = tn * XP_PER, sk = streak();
     renderQuick();
+    $("railStats").innerHTML =
+      '<span class="st" title="' + esc(t("rail.streak")) + '"><i class="ic fire"></i><b>' + sk + '</b></span>' +
+      '<span class="st" title="' + esc(t("rail.xp")) + '"><i class="ic bolt"></i><b>' + xp + '</b></span>' +
+      '<span class="st lvl" title="' + esc(t("rail.level", { n: lv })) + '"><i class="ic star"></i><b>' + lv + '</b></span>';
+    $("railLevel").innerHTML = '<div class="lvrow"><b>' + esc(t("rail.level", { n: lv })) + '</b><small>' + esc(t("rail.next", { x: XP_LEVEL - into })) + '</small></div>' +
+      '<div class="bar"><i style="--p:' + pct(into, XP_LEVEL) + '"></i></div>';
+    function mis(label, v, m) { var ok = v >= m; return '<div class="mis' + (ok ? " ok" : "") + '"><span>' + esc(label) + '</span><em>' + Math.min(v, m) + "/" + m + '</em><div class="bar"><i style="--p:' + pct(v, m) + '"></i></div></div>'; }
+    $("railMissions").innerHTML = "<h3>" + esc(t("mis.t")) + "</h3>" + mis(t("mis.1"), tn, 1) + mis(t("mis.2"), txp, 50) + (tn >= 1 && txp >= 50 ? '<p class="misdone">' + esc(t("mis.done")) + "</p>" : "");
     $("railProgress").innerHTML = "<h3>" + esc(t("rail.prog")) + '</h3><div class="tiles"><div class="tile"><small>' + esc(t("rail.done")) + "</small><b>" + tot + '</b></div><div class="tile"><small>' + esc(t("rail.left")) + "</small><b>" + (a - tot) + "</b></div></div>" +
       '<div class="bar"><i style="--p:' + (a ? tot / a : 0) + '"></i></div><p>' + esc(tot ? t("les.prog", { d: tot, a: a }) : t("rail.none")) + "</p>" + resumeCard();
   }
@@ -329,6 +358,7 @@
     else { show("home", keep); renderHome(); }
     var tk = p[0] === "indir" ? "title.download" : p[0] === "geri-bildirim" ? "title.feedback" : p[0] === "yonetim" ? "title.admin" : p[0] === "test" ? "title.test" : "meta.title";
     document.title = t(tk);
+    try { var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t("meta.desc")); } catch (e) {}
     renderRail();
   }
   try { history.scrollRestoration = "manual"; } catch (e) {}

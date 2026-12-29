@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var CFG = { supportUrl: "https://buymeacoffee.com/tenvyq", sponsorMail: "" };
+  window.TQ_SUPPORT = CFG.supportUrl;
   var S = {
     tr: { btn: "☕ Destek ol", t: "TenvyQ'yu ücretsiz tutmama yardım et", p: "Reklamsız, ücretsiz bir proje. Küçük bir destek yeni dersleri ve dilleri getirir.", sp: "Sponsor ol", spT: "Bu alanda yer almak ister misin?", spP: "Kodlama kursları, araçlar ve markalar için sponsor yeri.", subj: "TenvyQ sponsorluk" },
     en: { btn: "☕ Support us", t: "Help keep TenvyQ free", p: "A free project. A small tip brings new lessons and languages.", sp: "Become a sponsor", spT: "Want to be featured here?", spP: "Sponsor spot for coding courses, tools and brands.", subj: "TenvyQ sponsorship" }
@@ -20,7 +21,7 @@
     var f = document.querySelector(".foot");
     if (CFG.supportUrl) {
       var r = document.querySelector(".rail");
-      if (r) { rail = document.createElement("section"); rail.className = "rc railmini supCard"; rail.innerHTML = '<h3></h3><p></p><a class="btn"></a>'; var a = rail.querySelector("a"); a.href = CFG.supportUrl; ext(a); r.insertBefore(rail, r.firstChild.nextSibling ? r.children[2] || null : null); }
+      if (r) { rail = document.createElement("section"); rail.className = "rc railmini supCard"; rail.innerHTML = '<h3></h3><p></p><a class="btn"></a>'; var a = rail.querySelector("a"); a.href = CFG.supportUrl; ext(a); r.insertBefore(rail, document.getElementById("railProgress") || null); }
       if (f) { foot = document.createElement("a"); foot.className = "supFoot"; foot.href = CFG.supportUrl; ext(foot); f.appendChild(document.createElement("br")); f.appendChild(foot); }
     }
     if (CFG.sponsorMail && f && f.parentNode) {

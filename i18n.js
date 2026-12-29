@@ -17,6 +17,10 @@
       "next.t": "Sıradaki dersler", "pl.lessons": "{n} ders",
       "rail.hello": "Hadi bir soru çözelim!", "quick.t": "Hızlı soru", "quick.q": "Bu kod ne yazdırır?", "quick.ok": "Doğru!", "quick.bad": "Tekrar dene.",
       "rail.done": "Biten ders", "rail.left": "Kalan ders",
+      "rail.streak": "Seri", "rail.xp": "XP", "rail.level": "Seviye {n}", "rail.next": "Sonraki seviyeye {x} XP", "rail.days": "{n} gün", "mis.t": "Günlük görevler", "mis.1": "Bir ders bitir", "mis.2": "50 XP kazan", "mis.done": "Bugünkü görevler tamam!",
+      "grp.web": "Web", "grp.webd": "Web sitesi ve sayfa tasarımı", "grp.prog": "Programlama dilleri", "grp.progd": "Uygulama, oyun ve sunucu için genel diller", "lang.go": "Başla", "lang.cont": "Devam et", "lang.fin": "Bitti",
+      "ad.lab": "Reklam", "ad.pre": "Reklam alanı (önizleme)", "ad.bt": "Reklamsız destek", "ad.bp": "Reklam engelleyici sorun değil. İstersen bir kahve ısmarlayarak TenvyQ'yu ücretsiz tutmama yardım edebilirsin.", "ad.bg": "Destek ol",
+      "meta.desc": "TenvyQ ile C++, C#, Python, JavaScript, Java, PHP, HTML ve CSS öğren. Her dilde 150 ders. Kodu kendin yaz, anında dene, kaldığın yerden devam et.",
       "menu.home": "Ana sayfa", "menu.learn": "Öğren", "menu.download": "İndir", "menu.feedback": "Geri bildirim",
       "theme.purple": "Mor",
       "home.try": "Ücretsiz dene", "home.vt": "VirusTotal", "home.gh": "GitHub",
@@ -117,7 +121,7 @@
 
       "test.eyebrow": "Tarayıcıda dene",
       "test.title": "Bir dil seç",
-      "test.sub": "Her dilin ilk 5 dersini burada deneyebilirsin. Tüm dersler uygulamada.",
+      "test.sub": "8 dil, her birinde 150 ders. Kodu kendin yaz; ilerlemen bu cihazda saklanır.",
       "test.total": "{d} / {a} Ders",
       "test.reset": "İlerlemeyi Sıfırla",
       "test.confirm": "Tüm ilerlemen silinsin mi?",
@@ -150,7 +154,7 @@
       "q.backLessons": "Derslere dön",
       "q.otherLang": "Başka dil seç",
 
-      "foot": "© TenvyQ · Tarayıcıda deneme sürümü. İlerlemen yalnızca bu cihazda saklanır."
+      "foot": "© TenvyQ · İlerlemen yalnızca bu cihazda saklanır."
     },
     en: {
       "skip": "Skip to content",
@@ -161,6 +165,10 @@
       "next.t": "Next lessons", "pl.lessons": "{n} lessons",
       "rail.hello": "Let's solve a question!", "quick.t": "Quick question", "quick.q": "What does this code print?", "quick.ok": "Correct!", "quick.bad": "Try again.",
       "rail.done": "Done", "rail.left": "Remaining",
+      "rail.streak": "Streak", "rail.xp": "XP", "rail.level": "Level {n}", "rail.next": "{x} XP to next level", "rail.days": "{n} days", "mis.t": "Daily missions", "mis.1": "Finish one lesson", "mis.2": "Earn 50 XP", "mis.done": "Today's missions complete!",
+      "grp.web": "Web", "grp.webd": "Websites and page design", "grp.prog": "Programming languages", "grp.progd": "General-purpose languages for apps, games and servers", "lang.go": "Start", "lang.cont": "Continue", "lang.fin": "Done",
+      "ad.lab": "Ad", "ad.pre": "Ad space (preview)", "ad.bt": "Ad-free support", "ad.bp": "An ad blocker is fine. If you like, you can help keep TenvyQ free by buying us a coffee.", "ad.bg": "Support us",
+      "meta.desc": "Learn C++, C#, Python, JavaScript, Java, PHP, HTML and CSS with TenvyQ. 150 lessons per language. Write the code yourself, run it instantly, pick up where you left off.",
       "menu.home": "Home", "menu.learn": "Learn", "menu.download": "Download", "menu.feedback": "Feedback",
       "theme.purple": "Purple",
       "home.try": "Try it free", "home.vt": "VirusTotal", "home.gh": "GitHub",
@@ -261,7 +269,7 @@
 
       "test.eyebrow": "Try in your browser",
       "test.title": "Pick a language",
-      "test.sub": "You can try the first 5 lessons of each language here. All lessons are in the app.",
+      "test.sub": "8 languages, 150 lessons each. Write the code yourself; your progress is saved on this device.",
       "test.total": "{d} / {a} Lessons",
       "test.reset": "Reset progress",
       "test.confirm": "Delete all your progress?",
@@ -294,7 +302,7 @@
       "q.backLessons": "Back to lessons",
       "q.otherLang": "Pick another language",
 
-      "foot": "© TenvyQ · Browser trial version. Your progress is stored only on this device."
+      "foot": "© TenvyQ · Your progress is stored only on this device."
     }
   };
 

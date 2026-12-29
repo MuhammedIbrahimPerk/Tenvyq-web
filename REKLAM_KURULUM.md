@@ -11,3 +11,6 @@ support.js en üstündeki CFG içine yaz:
 - supportUrl: Buy Me a Coffee / Patreon / GitHub Sponsors sayfanın tam adresi → sağ panelde ve sayfa altında "Destek ol" çıkar.
 - sponsorMail: e-postan → sayfa altında "Sponsor ol" kutusu çıkar (mailto ile).
 Boş bırakırsan ilgili parça hiç görünmez.
+
+## Önizleme
+Reklam hesabın olmadan yerleşimi görmek için adresin sonuna ?adpreview=1 ekle (örn. tenvyq.vercel.app/?adpreview=1#/test). Sağ panelde kesikli çizgili bir kutu çıkar.

@@ -7,6 +7,10 @@
 <script>try{var __t=localStorage.getItem("tenvyq_theme");if(["purple","mono"].indexOf(__t)>-1)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta name="description" content="TenvyQ ile C++, C#, Python, JavaScript, Java, PHP, HTML ve CSS öğren. Kodu kendin yaz, anında dene, kaldığın yerden devam et.">
 <meta name="theme-color" content="#0B0720">
+<link rel="canonical" href="https://tenvyq.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:url" content="https://tenvyq.vercel.app/">
+<meta property="og:image" content="https://tenvyq.vercel.app/logo-full.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,7 +23,8 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="TenvyQ — Programlamayı oyun gibi öğren">
 <meta property="og:description" content="8 dil, kısa dersler, kodu kendin yaz. Tarayıcıda hemen dene.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tenvyq.vercel.app/logo-full.png">
 <meta name="twitter:title" content="TenvyQ">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TenvyQ","applicationCategory":"EducationalApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS","inLanguage":["tr","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -209,7 +214,7 @@
             <button class="btn btn-ghost btn-sm" id="resetBtn" type="button" data-i18n="test.reset">İlerlemeyi Sıfırla</button></div>
           <div class="bar"><i id="totalBar"></i></div>
         </div>
-        <div class="grid" id="langGrid"></div>
+        <div class="langwrap" id="langGrid"></div>
       </div>
     </section>
 
@@ -249,8 +254,11 @@
   </main>
 
   <aside class="rail" aria-label="TenvyQ">
+    <section class="rc railStats" id="railStats" aria-live="polite"></section>
+    <section class="rc" id="railLevel"></section>
+    <section class="rc" id="railMissions"></section>
+    <section class="rc adCard" id="railAd" hidden></section>
     <section class="rc" id="railProgress"></section>
-    <section class="rc railMascot" id="railMascot"></section>
     <section class="rc" id="railQuick"></section>
     <section class="rc railmini">
       <h3 data-i18n="rail.dlT">Uygulamayı indir</h3>
