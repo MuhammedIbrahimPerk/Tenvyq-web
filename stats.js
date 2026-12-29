@@ -1,4 +1,4 @@
-/* TenvyQ isimsiz sayaçlar: ad, e-posta, IP, çerez YOK. Tarayıcıda rastgele bir kimlik tutulur (tekil ziyaretçi sayısı için).
+/* TenvyQ isimsiz sayaçlar: ad, e-posta, çerez YOK. IP adresi saklanmaz; yalnızca tuzlanmış tek yönlü özeti (hash) tutulur, tekil ziyaretçi sayısı için.
    Supabase bağlı değilse yalnızca bu tarayıcıda (demo) sayılır. */
 (function () {
   "use strict";
@@ -59,8 +59,8 @@
   }
 
   var L = {
-    tr: { title: "Site istatistikleri", demo: "Demo: Supabase bağlı değil, yalnızca bu tarayıcıdaki sayaçlar.", visitors: "Tekil ziyaretçi", visits: "Toplam ziyaret", today: "Bugün", week: "Son 7 gün", testers: "Test eden kişi", started: "Ders açan", done: "Tamamlanan ders", dl: "İndirme tıklaması", inst: "Uygulama olarak yükleyen", fb: "Geri bildirim", chart: "Günlük ziyaret (son 14 gün)", perLang: "Dile göre tamamlanan ders", perDl: "Platforma göre indirme", none: "Henüz veri yok.", err: "İstatistik alınamadı.", note: "Tekil kişi = bu cihazdaki tarayıcı. Aynı kişi başka cihazdan girerse ayrı sayılır." },
-    en: { title: "Site statistics", demo: "Demo: Supabase not connected, counters from this browser only.", visitors: "Unique visitors", visits: "Total visits", today: "Today", week: "Last 7 days", testers: "People who tried a lesson", started: "Opened a lesson", done: "Lessons completed", dl: "Download clicks", inst: "Installed as app", fb: "Feedback sent", chart: "Daily visits (last 14 days)", perLang: "Completed lessons by language", perDl: "Downloads by platform", none: "No data yet.", err: "Could not load stats.", note: "A unique person = one browser on one device. The same person on another device counts twice." }
+    tr: { title: "Site istatistikleri", demo: "Demo: Supabase bağlı değil, yalnızca bu tarayıcıdaki sayaçlar.", visitors: "Tekil ziyaretçi", visits: "Toplam ziyaret", today: "Bugün", week: "Son 7 gün", testers: "Test eden kişi", started: "Ders açan", done: "Tamamlanan ders", dl: "İndirme tıklaması", inst: "Uygulama olarak yükleyen", fb: "Geri bildirim", chart: "Günlük ziyaret (son 14 gün)", perLang: "Dile göre tamamlanan ders", perDl: "Platforma göre indirme", none: "Henüz veri yok.", err: "İstatistik alınamadı.", note: "Tekil ziyaretçi = farklı IP adresi. Aynı IP'den gelenler bir kez sayılır (aynı evdeki cihazlar tek sayılabilir). Demo modunda tarayıcıya göre sayılır." },
+    en: { title: "Site statistics", demo: "Demo: Supabase not connected, counters from this browser only.", visitors: "Unique visitors", visits: "Total visits", today: "Today", week: "Last 7 days", testers: "People who tried a lesson", started: "Opened a lesson", done: "Lessons completed", dl: "Download clicks", inst: "Installed as app", fb: "Feedback sent", chart: "Daily visits (last 14 days)", perLang: "Completed lessons by language", perDl: "Downloads by platform", none: "No data yet.", err: "Could not load stats.", note: "A unique visitor = a different IP address. Visitors from the same IP count once (devices in one home may count as one). Demo mode counts per browser." }
   };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ymd(dt) { var z = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); }

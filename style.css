@@ -580,3 +580,4 @@ html{scroll-behavior:smooth}
   #lessonList .node .pop::before{top:auto;bottom:-8px;left:50%!important;right:auto!important;margin-left:-6px;transform:rotate(-45deg)!important;border:2px solid var(--line2);border-top:0;border-left:0}
 }
 #lessonList .node.cur{z-index:6}
+.progwarn{margin:-4px 2px 12px;line-height:1.45}.warnp{margin:10px 0 0!important;font-size:.8rem!important;opacity:.85}

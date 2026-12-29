@@ -14,7 +14,7 @@ create table public.events (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   kind text not null,              -- visit, lesson_open, lesson_done, download, install, feedback
-  visitor text not null,           -- tarayıcıda üretilen rastgele kimlik (IP/ad/e-posta YOK)
+  visitor text not null,           -- tarayıcıda üretilen rastgele kimlik (ad/e-posta YOK; IP özeti için supabase_ip_sayaci.sql)
   lang text,                       -- ders dili (python, html...) ya da site dili
   extra text                       -- indirme için platform (windows, android...)
 );

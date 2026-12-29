@@ -349,7 +349,7 @@
     function mis(label, v, m) { var ok = v >= m; return '<div class="mis' + (ok ? " ok" : "") + '"><span>' + esc(label) + '</span><em>' + Math.min(v, m) + "/" + m + '</em><div class="bar"><i style="--p:' + pct(v, m) + '"></i></div></div>'; }
     $("railMissions").innerHTML = "<h3>" + esc(t("mis.t")) + "</h3>" + mis(t("mis.1"), tn, 1) + mis(t("mis.2"), txp, 50) + (tn >= 1 && txp >= 50 ? '<p class="misdone">' + esc(t("mis.done")) + "</p>" : "");
     $("railProgress").innerHTML = "<h3>" + esc(t("rail.prog")) + '</h3><div class="tiles"><div class="tile"><small>' + esc(t("rail.done")) + "</small><b>" + tot + '</b></div><div class="tile"><small>' + esc(t("rail.left")) + "</small><b>" + (a - tot) + "</b></div></div>" +
-      '<div class="bar"><i style="--p:' + (a ? tot / a : 0) + '"></i></div><p>' + esc(tot ? t("les.prog", { d: tot, a: a }) : t("rail.none")) + "</p>" + resumeCard();
+      '<div class="bar"><i style="--p:' + (a ? tot / a : 0) + '"></i></div><p>' + esc(tot ? t("les.prog", { d: tot, a: a }) : t("rail.none")) + "</p><p class=\"muted small warnp\">" + esc(t("rail.warn")) + "</p>" + resumeCard();
   }
   function route(keep) {
     keep = keep === true;
