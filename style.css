@@ -553,3 +553,30 @@ html{scroll-behavior:smooth}
 .card.lang:hover .go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 @media (max-width:699px){.lgrid{grid-template-columns:1fr}.card.lang .go{display:none}}
 @media (min-width:1500px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== v11: Coddy tarzı ders yolu — altıgen düğümler, yan açılır kart ===== */
+#lessonList .node .hx{display:block;filter:drop-shadow(0 7px 0 rgba(0,0,0,.5));transition:transform .12s,filter .12s}
+#lessonList .node .dot{width:78px;height:86px;border-radius:0;box-shadow:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(180deg,#3a2a66,#2a1c4f);color:var(--muted);font-size:1.5rem}
+#lessonList .node.cur .dot{background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--on-accent)}
+#lessonList .node.cur .hx{filter:drop-shadow(0 7px 0 var(--accent-d)) drop-shadow(0 0 14px rgba(var(--accent2-rgb),.55))}
+#lessonList .node.done .dot{background:linear-gradient(180deg,var(--accent2),color-mix(in srgb,var(--accent2) 70%,var(--accent)));color:var(--on-accent2)}
+#lessonList .node.done .hx{filter:drop-shadow(0 7px 0 color-mix(in srgb,var(--accent2) 50%,#000))}
+#lessonList .node.lock .dot{background:linear-gradient(180deg,#2a2342,#1d1830);color:rgba(var(--muted-rgb),.55)}
+#lessonList .node.trophy .dot svg{width:32px;height:32px}
+#lessonList .node:not(.lock):active .hx{transform:translateY(6px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+#lessonList .node .pop{position:absolute;top:50%;transform:translateY(-62%);width:188px;padding:10px 12px 12px;border:2px solid var(--line2);border-radius:14px;background:var(--bg);text-align:left;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:none}
+#lessonList .node .pop.r{left:calc(50% + 52px)}
+#lessonList .node .pop.l{right:calc(50% + 52px)}
+#lessonList .node .pop::before{content:"";position:absolute;top:34px;width:12px;height:12px;background:var(--bg);border:2px solid var(--line2);border-top:0;border-right:0}
+#lessonList .node .pop.r::before{left:-8px;transform:rotate(45deg)}
+#lessonList .node .pop.l::before{right:-8px;transform:rotate(-135deg)}
+#lessonList .node .pop strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem;line-height:1.25;margin-bottom:9px;font-weight:800;color:var(--text)}
+#lessonList .node .pop u{display:block;text-decoration:none;text-align:center;padding:8px 0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:.8rem;letter-spacing:.08em;box-shadow:0 4px 0 var(--accent-d)}
+@media (prefers-reduced-motion:reduce){#lessonList .node .hx{transition:none}}
+#lessonList .node .pop{min-height:0;display:block;margin:0}
+@media (max-width:1499px){.topbar .hi{display:none}}
+@media (max-width:560px){
+  #lessonList .node .pop{top:auto;bottom:calc(100% + 4px);left:50%!important;right:auto!important;transform:translateX(-50%);width:176px}
+  #lessonList .node .pop::before{top:auto;bottom:-8px;left:50%!important;right:auto!important;margin-left:-6px;transform:rotate(-45deg)!important;border:2px solid var(--line2);border-top:0;border-left:0}
+}
+#lessonList .node.cur{z-index:6}

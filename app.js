@@ -165,7 +165,8 @@
     var d = doneList(code).length;
     $("langProgText").textContent = t("les.prog", { d: d, a: c.lessons.length });
     requestAnimationFrame(function () { setBar($("langBar"), d / c.lessons.length); });
-    $("unitName").textContent = t("les.unit", { name: c.name });
+    var curL = c.lessons[Math.min((function () { var k = 0, dd = doneList(code); while (k < c.lessons.length && dd.indexOf(k) >= 0) k++; return k; })(), c.lessons.length - 1)];
+    $("unitName").textContent = t("les.crumb") + " › " + c.name + (curL && curL.unit ? " › " + unitOf(curL) : "");
     var n = c.lessons.length, H = 150, dl = doneList(code), cur = 0;
     while (cur < n && dl.indexOf(cur) >= 0) cur++;
     var EX = 104, Y = [], ex = 0;
@@ -178,9 +179,13 @@
       c.lessons.map(function (l, i) {
         var ulab = (l.unit && (i === 0 || c.lessons[i - 1].unit !== l.unit)) ? '<div class="ulab" style="top:' + (Y[i] - 98) + 'px"><span>' + esc(unitOf(l)) + "</span></div>" : "";
         var done = dl.indexOf(i) >= 0, state = done ? "done" : i === cur ? "cur" : "lock";
-        var inner = state === "done" ? "✓" : state === "lock" ? '<svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>' : i + 1;
-        return ulab + '<a class="node ' + state + '" style="left:' + pts[i][0] + "%;top:" + Y[i] + 'px;--i:' + i + '" href="#/q/' + code + "/" + i + '/0" data-lock="' + (state === "lock" ? 1 : 0) + '">' +
-          '<span class="dot">' + inner + "</span><em>" + esc(LT(l).title) + "</em>" + (state === "cur" ? "<b>" + esc(t("les.start")) + "</b>" : "") + "</a>";
+        var lastU = !!(l.unit && (i === n - 1 || c.lessons[i + 1].unit !== l.unit));
+        var TROPHY = '<svg viewBox="0 0 24 24"><path d="M7 3h10v2h3a1 1 0 0 1 1 1v1a5 5 0 0 1-4.200 4.900A5 5 0 0 1 13 14.900V17h3v2h1v2H7v-2h1v-2h3v-2.100a5 5 0 0 1-3.800-3A5 5 0 0 1 3 7V6a1 1 0 0 1 1-1h3zm0 4H5a3 3 0 0 0 2.100 2.900A9 9 0 0 1 7 8zm10 0v1.900A3 3 0 0 0 19 7z"/></svg>';
+        var LOCK = '<svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>';
+        var inner = lastU ? TROPHY : state === "lock" ? LOCK : state === "done" ? "✓" : i + 1;
+        var side = pts[i][0] < 50 ? "r" : "l";
+        return ulab + '<a class="node ' + state + (lastU ? " trophy" : "") + '" style="left:' + pts[i][0] + "%;top:" + Y[i] + 'px;--i:' + i + '" href="#/q/' + code + "/" + i + '/0" data-lock="' + (state === "lock" ? 1 : 0) + '">' +
+          '<span class="hx"><span class="dot">' + inner + "</span></span>" + (state === "cur" ? '<span class="pop ' + side + '"><strong>' + esc(LT(l).title) + "</strong><u>" + esc(t("les.start")) + "</u></span>" : "<em>" + esc(LT(l).title) + "</em>") + "</a>";
       }).join("");
     if (cur > 4) setTimeout(function () { var cn = box.querySelector(".node.cur"); if (cn && cn.scrollIntoView) cn.scrollIntoView({ block: "center" }); }, 80);
     Array.prototype.forEach.call(box.querySelectorAll(".node"), function (el) {
