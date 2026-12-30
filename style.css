@@ -581,3 +581,6 @@ html{scroll-behavior:smooth}
 }
 #lessonList .node.cur{z-index:6}
 .progwarn{margin:-4px 2px 12px;line-height:1.45}.warnp{margin:10px 0 0!important;font-size:.8rem!important;opacity:.85}
+/* v13: kelime logosunda T'nin köşesi kırpılmasın (border-radius kaldırıldı, görsele boşluk eklendi) */
+.brand img.bw{border-radius:0;height:35px;margin:-4px -4px -4px -2px}
+.topbar .brand img.bw{height:29px;margin:-3px -3px -3px -2px}
