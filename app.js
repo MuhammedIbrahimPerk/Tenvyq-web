@@ -219,7 +219,19 @@
     try { return new RegExp(p, flags); } catch (e) { return null; }
   }
   function passes(l, code) {
+    var bare = function (x) { return x.replace(/\s/g, ""); };
+    if (bare(code) === bare(l.codeSnippet)) return true;
     return l.solutionPatterns.every(function (p) { var r = toRegex(p); return r ? r.test(code) : true; });
+  }
+
+  /* silik satır kaldıysa kod tamam sayılmaz */
+  function complete(l, code) {
+    function lines(s) { return s.split("\n").filter(function (x) { return x.trim(); }).length; }
+    function chars(s) { return s.replace(/\s/g, "").length; }
+    function count(s, re) { return (s.match(re) || []).length; }
+    var ref = l.codeSnippet;
+    return lines(code) >= lines(ref) && chars(code) >= chars(ref) * 0.85 &&
+      [/\}/g, /\)/g, /<\/[a-z][a-z0-9]*>/gi].every(function (re) { return count(code, re) >= count(ref, re); });
   }
 
   function renderQ(code, li, qi) {
@@ -286,7 +298,7 @@
     $("sol").addEventListener("click", function () { ta.value = l.codeSnippet; paint(); });
     $("check").addEventListener("click", function () {
       var box = $("codeBox");
-      if (passes(l, ta.value)) {
+      if (passes(l, ta.value) && complete(l, ta.value)) {
         box.classList.remove("glow"); void box.offsetWidth; box.classList.add("glow");
         say(last ? "prog_trophy_a" : "prog_confetti_a", t("q.great"), true);
         $("term").innerHTML = "<b>$</b> " + esc(l.expectedOutput);
@@ -301,7 +313,7 @@
       } else {
         fails++;
         box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-        say("code10_magnifier_b", t("q.notYet"), false);
+        say("code10_magnifier_b", t(passes(l, ta.value) ? "q.missing" : "q.notYet"), false);
         if (fails >= 2) $("sol").hidden = false;
       }
     });
@@ -320,12 +332,36 @@
     var nav = { home: "home", test: "learn", lessons: "learn", q: "learn", download: "download", feedback: "feedback", admin: "feedback" }[name];
     Array.prototype.forEach.call(document.querySelectorAll(".menu a[data-nav]"), function (m) { m.classList.toggle("on", m.getAttribute("data-nav") === nav); });
   }
+  var QUICK = [
+    ['name = "Ada"\nprint("Hello, " + name + "!")', "Hello, Ada!", "Hello, name!", "Hello, + name!", "name"],
+    ['print(2 + 3 * 4)', "14", "20", "24", "2 + 3 * 4"],
+    ['print("2" + "3")', "23", "5", "2 3", "6"],
+    ['x = 10\nx = x - 4\nprint(x)', "6", "10", "14", "x"],
+    ['print(len("kod"))', "3", "4", "kod", "1"],
+    ['print("ha" * 3)', "hahaha", "ha3", "ha ha ha", "ha*3"],
+    ['nums = [4, 8, 15]\nprint(nums[1])', "8", "4", "15", "1"],
+    ['print(7 // 2)', "3", "3.5", "4", "1"],
+    ['print(7 % 2)', "1", "3", "0", "3.5"],
+    ['for i in range(3):\n    print(i, end="")', "012", "123", "0123", "3"],
+    ['age = 20\nif age >= 18:\n    print("A")\nelse:\n    print("B")', "A", "B", "AB", "20"],
+    ['word = "Python"\nprint(word[0])', "P", "y", "n", "Python"],
+    ['print(10 > 3)', "True", "False", "10", "3"],
+    ['a = [1, 2]\na.append(3)\nprint(len(a))', "3", "2", "6", "1"],
+    ['def twice(n):\n    return n * 2\nprint(twice(6))', "12", "6", "8", "66"],
+    ['console.log(5 + "5");', "55", "10", "5 5", "undefined"],
+    ['let a = [1, 2, 3];\nconsole.log(a.length);', "3", "2", "1", "6"],
+    ['console.log(typeof "hi");', "string", "text", "hi", "char"],
+    ['let n = 4;\nn++;\nconsole.log(n);', "5", "4", "6", "n"],
+    ['console.log("abc".toUpperCase());', "ABC", "abc", "Abc", "toUpperCase"]
+  ];
+  var quickI = Math.floor(Math.random() * QUICK.length);
   function renderQuick() {
-    var c = course("python"); if (!c) return;
-    var dn = doneList("python"), li = 0; while (li < c.lessons.length - 1 && dn.indexOf(li) >= 0) li++;
-    var right = outOf(c.lessons[li]), ops = options(c, li);
-    $("railQuick").innerHTML = "<h3>" + esc(t("quick.t")) + '</h3><p class="muted small">' + esc(t("quick.q")) + '</p><pre class="qq">' + esc(c.lessons[li].codeSnippet) + "</pre>" +
-      ops.map(function (o) { return '<button type="button" class="qo" data-v="' + esc(o) + '"><i></i><span>' + esc(o) + "</span></button>"; }).join("") + '<div class="qmsg" aria-live="polite"></div>';
+    var q = QUICK[quickI], right = q[1];
+    var ops = q.slice(1), sh = (quickI * 3 + 1) % 4; ops = ops.slice(sh).concat(ops.slice(0, sh));
+    $("railQuick").innerHTML = "<h3>" + esc(t("quick.t")) + '</h3><p class="muted small">' + esc(t("quick.q")) + '</p><pre class="qq">' + esc(q[0]) + "</pre>" +
+      ops.map(function (o) { return '<button type="button" class="qo" data-v="' + esc(o) + '"><i></i><span>' + esc(o) + "</span></button>"; }).join("") + '<div class="qmsg" aria-live="polite"></div>' +
+      '<button type="button" class="btn btn-ghost qnext">' + esc(t("quick.next")) + "</button>";
+    $("railQuick").querySelector(".qnext").addEventListener("click", function () { quickI = (quickI + 1) % QUICK.length; renderQuick(); });
     Array.prototype.forEach.call($("railQuick").querySelectorAll(".qo"), function (b) {
       b.addEventListener("click", function () {
         var ok = b.getAttribute("data-v") === right;
